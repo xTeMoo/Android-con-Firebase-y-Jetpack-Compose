@@ -40,7 +40,9 @@ class ConfigurationServiceImpl @Inject constructor() : ConfigurationService {
     remoteConfig.setDefaultsAsync(AppConfig.remote_config_defaults)
   }
 
-  override suspend fun fetchConfiguration(): Boolean = true
+  override suspend fun fetchConfiguration(): Boolean {
+    return remoteConfig.fetchAndActivate().await()
+  }
 
   override val isShowTaskEditButtonConfig: Boolean
     get() = true
